@@ -81,3 +81,31 @@ func TestCreateModeAcceptsQAsInput(t *testing.T) {
 		t.Fatalf("branch input value = %q, want %q", value, "q")
 	}
 }
+
+func TestListModeQuitsWithEscapeOrCtrlC(t *testing.T) {
+	tests := []struct {
+		name string
+		key  tea.KeyMsg
+	}{
+		{name: "escape", key: tea.KeyMsg{Type: tea.KeyEsc}},
+		{name: "ctrl-c", key: tea.KeyMsg{Type: tea.KeyCtrlC}},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			m := newModel()
+			m.busy = false
+			m.mode = modeList
+
+			_, cmd := m.Update(tt.key)
+			if cmd == nil {
+				t.Fatal("expected quit command")
+			}
+
+			msg := cmd()
+			if _, ok := msg.(tea.QuitMsg); !ok {
+				t.Fatalf("command returned %T, want tea.QuitMsg", msg)
+			}
+		})
+	}
+}

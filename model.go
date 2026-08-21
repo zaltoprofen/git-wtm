@@ -140,6 +140,10 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		switch msg.String() {
 		case "ctrl+c":
 			return m, tea.Quit
+		case "esc":
+			if m.mode == modeList {
+				return m, tea.Quit
+			}
 		case "q":
 			if m.mode != modeCreate {
 				return m, tea.Quit
@@ -306,7 +310,7 @@ func (m model) View() string {
 		builder.WriteString(fmt.Sprintf("New worktrees default to: %s\n\n", m.state.Repo.WorktreesDir))
 	}
 
-	builder.WriteString("Keys: up/down or j/k move, enter/o open shell, c create, d delete, r refresh, q quit\n\n")
+	builder.WriteString("Keys: up/down or j/k move, enter/o open shell, c create, d delete, r refresh, q/Esc/Ctrl-C quit\n\n")
 	builder.WriteString(fmt.Sprintf("Worktrees (%d)\n", len(m.state.Worktrees)))
 
 	if len(m.state.Worktrees) == 0 {

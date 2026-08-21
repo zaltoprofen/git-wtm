@@ -70,7 +70,7 @@ go build -o "$HOME/bin/git-wtm"
 - `c`: 新規 worktree 作成画面を開く
 - `d`: 選択中 worktree の削除確認を開く
 - `r`: 一覧を再読み込みする
-- `q`: 終了する
+- `q`、`Esc`、または `Ctrl-C`: 終了する
 
 作成画面では以下の操作を使います。
 

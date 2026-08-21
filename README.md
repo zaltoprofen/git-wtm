@@ -72,7 +72,7 @@ Then run `git-wtm` from inside any Git repository.
 - `c`: Open the new worktree creation screen
 - `d`: Open the removal confirmation for the selected worktree
 - `r`: Reload the list
-- `q`: Quit
+- `q`, `Esc`, or `Ctrl-C`: Quit
 
 On the creation screen, use the following keys:
 
